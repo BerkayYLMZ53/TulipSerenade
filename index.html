@@ -40,14 +40,15 @@ canvas{position:absolute;pointer-events:none;image-rendering:pixelated;width:300
 <button id="flowers" aria-label="Bukete dokun"><canvas hidden width="384" height="512"></canvas><img src="tulip.webp" alt="Pembe kurdeleli lale buketi"></button>
 <button id="enter">Bahçeye gir　→</button>
 <button id="replay" aria-label="Animasyonu tekrar oynat">↻</button>
-<button id="sound" aria-label="Müzik" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="off" d="m17 10 5 5m0-5-5 5"/><path class="on" d="M17 9q3 3 0 6m3-9q5 6 0 12"/></svg></button>
+<button id="sound" title="Gün Batımında · Piyano örnekleri: Alexander Holm, Salamander Grand Piano (CC BY 3.0)" aria-label="Müzik" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="off" d="m17 10 5 5m0-5-5 5"/><path class="on" d="M17 9q3 3 0 6m3-9q5 6 0 12"/></svg></button>
 <dialog><button aria-label="Kapat">×</button><small>SANA BİR NOT</small><p>Bir bahçe dolusu lalenin içinde, en çok sana yakışanları seçtim.</p>♡</dialog>
-<audio src="bahar.mp3" loop></audio>
+<!-- Gün Batımında • Edited piano samples from Salamander Grand Piano by Alexander Holm, CC BY 3.0, via https://tonejs.github.io/audio/salamander/ -->
+<audio src="bahar.mp3" loop><small style="letter-spacing:0;font-size:10px;display:block">Piyano örnekleri · <a style="color:inherit" href="https://tonejs.github.io/audio/salamander/" target="_blank" rel="noopener">Salamander Grand Piano</a> · Alexander Holm · <a style="color:inherit" href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a> · düzenlendi</small></audio>
 </main>
 <script>
 const find=s=>document.querySelector(s)
 const scene=find('main'), audio=find('audio'), sound=find('#sound'), enter=find('#enter'), note=find('dialog')
-audio.volume=.6
+audio.volume=.4
 let muted=false
 function play(){audio.play().catch(()=>sound.setAttribute('aria-pressed','false'))}
 for(const event of ['play','pause'])audio.addEventListener(event,()=>sound.setAttribute('aria-pressed',String(!audio.paused)))
