@@ -7,10 +7,10 @@
 *{box-sizing:border-box}
 body{margin:0;background:#433726;color:#fff8e8;text-align:center;overflow:hidden}
 main{position:relative;overflow:hidden;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;isolation:isolate}
-main:before,main:after{content:"";position:absolute;inset:0;z-index:-2;background:url(garden.webp) 35% center/cover;transition:transform 6s}
+main:before,main:after{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(62deg,transparent 35%,#ffbe6f17 43%,transparent 49%,#ffbd6918 56%,transparent 61%),radial-gradient(ellipse at 42% 0%,#573b22 0%,#25170f 33%,#0e0908 63%,#060506 91%);transition:transform 6s}
 main:after{background:linear-gradient(#26131799,transparent 40%,#24241633 72%,#171a0dc9),radial-gradient(ellipse,transparent 33%,#27130f55);z-index:-1}
 .open:before{transform:scale(1.08)}
-header{text-shadow:0 2px 16px #512a18}
+header{position:relative;z-index:1;pointer-events:none;text-shadow:0 2px 16px #512a18}
 small{font:600 10px system-ui;letter-spacing:4px;display:flex;align-items:center;justify-content:center;gap:14px}
 small:before,small:after{content:"";width:34px;height:1px;background:#ffedbfaa}
 h1{font:italic min(9dvh,14vw) Georgia,serif;margin:5px 0 0;letter-spacing:-.04em}
@@ -34,6 +34,8 @@ canvas{position:absolute;pointer-events:none;image-rendering:pixelated;width:300
 #replay{position:absolute;left:4vw;top:4vh;border:1px solid #fff7;border-radius:50%;width:44px;height:44px;background:#33221766;font-size:24px}
 @media(max-width:600px){#replay{top:12px;left:12px;width:39px;height:39px}}
 @media(prefers-reduced-motion:reduce){#replay{display:none}}
+#flowers canvas.spatial{width:150%;height:133.333%;left:-25%;top:-16.666%;image-rendering:auto}
+.spatial+img{position:relative;pointer-events:none;clip-path:polygon(0 39%,6% 39%,10% 44%,20% 46%,28% 46%,33% 49%,42% 50%,51% 56%,64% 51%,73% 49%,84% 46%,93% 42%,100% 38%,100% 100%,0 100%)}
 </style>
 <main>
 <header><small>LALE BAHÇESİ</small><h1>Senin için</h1></header>
@@ -60,7 +62,7 @@ sound.onclick=()=>{
 function visit(){
  if(scene.classList.contains('open')) return note.showModal()
  scene.classList.add('open')
- if (find("canvas").hidden) assemble()
+ if (window.restartIfReady) window.restartIfReady()
  enter.textContent='Notu aç　♡'
  if(!muted) play()
 }
@@ -72,5 +74,6 @@ for(let j=0;j<32;j++){
  scene.insertBefore(petal,j%3?find('header'):sound)
 }
 </script>
-<script src="bloom.js"></script>
+<script src="three.min.js"></script>
+<script src="tulips.js"></script>
 </html>

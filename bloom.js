@@ -123,3 +123,4 @@ replay.onclick = assemble
 reduced.onchange = assemble
 if (bouquet.complete) assemble()
 else bouquet.addEventListener('load',assemble,{once:true})
+window.restartIfReady=()=>{if(canvas.hidden)assemble()}

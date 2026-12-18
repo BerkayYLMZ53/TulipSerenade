@@ -1,6 +1,8 @@
 # Lale Bahçesi 🌷
 
-Gün batımında geçen, müzikli bir dijital çiçek kartı.
+[Canlı demoyu aç](https://tulip-serenade.givingaccordion16.chatgpt.site)
+
+Koyu fonda müzikli, üç boyutlu bir lale buketi.
 
 ![Bahçe ve buket](preview.jpg)
 
@@ -8,4 +10,4 @@ Gün batımında geçen, müzikli bir dijital çiçek kartı.
 
 Başlığı ve notu değiştirmek için `index.html` içindeki `h1` ve `dialog` metinlerini düzenleyin. Görseller yapay zekâyla üretildi. Müzikte Alexander Holm imzalı [Salamander Grand Piano](https://tonejs.github.io/audio/salamander/) örnekleri ([CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)) filtrelenip yeniden tonlandı ve yaylılarla miks edildi.
 
-HTML, CSS ve JavaScript ile çalışır. Harici bağımlılığı yoktur. Sisteminizde hareket azaltma açıksa animasyonlar devre dışı kalır.
+Three.js (r160, MIT) yerel olarak sunulur. `tulips.js` her lalenin altı taç yaprağını parametrik yüzeylerden oluşturur. WebGL kullanılamadığında `bloom.js` aynı kartın iki boyutlu piksel animasyonunu gösterir. Sisteminizde hareket azaltma açıksa animasyonlar devre dışı kalır.
