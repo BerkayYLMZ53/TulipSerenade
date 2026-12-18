@@ -15,10 +15,8 @@ small{font:600 10px system-ui;letter-spacing:4px;display:flex;align-items:center
 small:before,small:after{content:"";width:34px;height:1px;background:#ffedbfaa}
 h1{font:italic min(9dvh,14vw) Georgia,serif;margin:5px 0 0;letter-spacing:-.04em}
 button{cursor:pointer;color:inherit;border:none;background:none;padding:0}
-#flowers{height:min(64dvh,128vw);aspect-ratio:2/3;animation:sway 6s ease-in-out infinite alternate;transform-origin:50% 80%}
+#flowers{position:relative;height:min(64dvh,128vw);aspect-ratio:2/3;animation:sway 6s ease-in-out infinite alternate;transform-origin:50% 80%}
 img{height:100%;width:100%;display:block;filter:drop-shadow(0 16px 17px #35160866)}
-.open img{animation:bloom 2.3s both}
-@keyframes bloom{0%{opacity:0;transform:translateY(16%) scale(.74);clip-path:inset(80% 0 0)}100%{opacity:1;transform:none;clip-path:inset(-12%)}}
 @keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg) translateY(-6px)}}
 #enter{border-radius:40px;background:#fff6e5;color:#562b2b;padding:0 29px;height:min(54px,10dvh);font:italic 20px Georgia;box-shadow:0 4px 24px #310c1544;transition:transform .3s}
 #enter:hover{transform:translateY(-3px)}
@@ -32,11 +30,16 @@ dialog::backdrop{background:#22161177;backdrop-filter:blur(6px)}
 dialog button{position:absolute;right:15px;top:10px;font-size:26px}
 @media(max-width:600px){main:before{background-position:17% center}#sound{top:12px;right:12px;width:39px;height:39px}small{letter-spacing:3px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}i{display:none}}
+canvas{position:absolute;pointer-events:none;image-rendering:pixelated;width:300%;height:266.6667%;left:-100%;top:-83.3333%}
+#replay{position:absolute;left:4vw;top:4vh;border:1px solid #fff7;border-radius:50%;width:44px;height:44px;background:#33221766;font-size:24px}
+@media(max-width:600px){#replay{top:12px;left:12px;width:39px;height:39px}}
+@media(prefers-reduced-motion:reduce){#replay{display:none}}
 </style>
 <main>
 <header><small>LALE BAHÇESİ</small><h1>Senin için</h1></header>
-<button id="flowers" aria-label="Bukete dokun"><img src="tulip.webp" alt="Pembe kurdeleli lale buketi"></button>
+<button id="flowers" aria-label="Bukete dokun"><canvas hidden width="384" height="512"></canvas><img src="tulip.webp" alt="Pembe kurdeleli lale buketi"></button>
 <button id="enter">Bahçeye gir　→</button>
+<button id="replay" aria-label="Animasyonu tekrar oynat">↻</button>
 <button id="sound" aria-label="Müzik" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="off" d="m17 10 5 5m0-5-5 5"/><path class="on" d="M17 9q3 3 0 6m3-9q5 6 0 12"/></svg></button>
 <dialog><button aria-label="Kapat">×</button><small>SANA BİR NOT</small><p>Bir bahçe dolusu lalenin içinde, en çok sana yakışanları seçtim.</p>♡</dialog>
 <audio src="bahar.mp3" loop></audio>
@@ -56,6 +59,7 @@ sound.onclick=()=>{
 function visit(){
  if(scene.classList.contains('open')) return note.showModal()
  scene.classList.add('open')
+ if (find("canvas").hidden) assemble()
  enter.textContent='Notu aç　♡'
  if(!muted) play()
 }
@@ -67,4 +71,5 @@ for(let j=0;j<32;j++){
  scene.insertBefore(petal,j%3?find('header'):sound)
 }
 </script>
+<script src="bloom.js"></script>
 </html>
