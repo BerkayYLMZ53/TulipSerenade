@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="tr">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Senin için • Lale Bahçesi</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#433726;color:#fff8e8;text-align:center;overflow:hidden}
+main{position:relative;overflow:hidden;height:100vh;height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;isolation:isolate}
+main:before,main:after{content:"";position:absolute;inset:0;z-index:-2;background:url(garden.webp) 35% center/cover;transition:transform 6s}
+main:after{background:linear-gradient(#26131799,transparent 40%,#24241633 72%,#171a0dc9),radial-gradient(ellipse,transparent 33%,#27130f55);z-index:-1}
+.open:before{transform:scale(1.08)}
+header{text-shadow:0 2px 16px #512a18}
+small{font:600 10px system-ui;letter-spacing:4px;display:flex;align-items:center;justify-content:center;gap:14px}
+small:before,small:after{content:"";width:34px;height:1px;background:#ffedbfaa}
+h1{font:italic min(9dvh,14vw) Georgia,serif;margin:5px 0 0;letter-spacing:-.04em}
+button{cursor:pointer;color:inherit;border:none;background:none;padding:0}
+#flowers{height:min(64dvh,128vw);aspect-ratio:2/3;animation:sway 6s ease-in-out infinite alternate;transform-origin:50% 80%}
+img{height:100%;width:100%;display:block;filter:drop-shadow(0 16px 17px #35160866)}
+.open img{animation:bloom 2.3s both}
+@keyframes bloom{0%{opacity:0;transform:translateY(16%) scale(.74);clip-path:inset(80% 0 0)}100%{opacity:1;transform:none;clip-path:inset(-12%)}}
+@keyframes sway{from{transform:rotate(-1.6deg)}to{transform:rotate(1.6deg) translateY(-6px)}}
+#enter{border-radius:40px;background:#fff6e5;color:#562b2b;padding:0 29px;height:min(54px,10dvh);font:italic 20px Georgia;box-shadow:0 4px 24px #310c1544;transition:transform .3s}
+#enter:hover{transform:translateY(-3px)}
+#sound{position:absolute;right:4vw;top:4vh;border:1px solid #fff7;border-radius:50%;width:44px;height:44px;background:#33221766;display:grid;place-items:center}
+svg{width:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+[aria-pressed=true] .off,[aria-pressed=false] .on{display:none}
+i{position:absolute;pointer-events:none;top:-6%;width:15px;height:10px;border-radius:90% 5% 80% 15%;background:linear-gradient(140deg,#fff3ce,#fa9298 60%,#bd4763);animation:drift linear infinite}
+@keyframes drift{0%{transform:translate(-12vw,0)}50%{transform:translate(7vw,55vh) rotate(240deg) rotateX(130deg)}100%{transform:translate(1vw,114vh) rotate(530deg) rotateX(300deg)}}
+dialog{background:#fff6e6;border:none;color:#633b35;padding:45px 35px;width:min(88vw,410px);border-radius:15px;font:italic 25px/1.5 Georgia}
+dialog::backdrop{background:#22161177;backdrop-filter:blur(6px)}
+dialog button{position:absolute;right:15px;top:10px;font-size:26px}
+@media(max-width:600px){main:before{background-position:17% center}#sound{top:12px;right:12px;width:39px;height:39px}small{letter-spacing:3px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}i{display:none}}
+</style>
+<main>
+<header><small>LALE BAHÇESİ</small><h1>Senin için</h1></header>
+<button id="flowers" aria-label="Bukete dokun"><img src="tulip.webp" alt="Pembe kurdeleli lale buketi"></button>
+<button id="enter">Bahçeye gir　→</button>
+<button id="sound" aria-label="Müzik" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3Z"/><path class="off" d="m17 10 5 5m0-5-5 5"/><path class="on" d="M17 9q3 3 0 6m3-9q5 6 0 12"/></svg></button>
+<dialog><button aria-label="Kapat">×</button><small>SANA BİR NOT</small><p>Bir bahçe dolusu lalenin içinde, en çok sana yakışanları seçtim.</p>♡</dialog>
+<audio src="bahar.mp3" loop></audio>
+</main>
+<script>
+const find=s=>document.querySelector(s)
+const scene=find('main'), audio=find('audio'), sound=find('#sound'), enter=find('#enter'), note=find('dialog')
+audio.volume=.6
+let muted=false
+function play(){audio.play().catch(()=>sound.setAttribute('aria-pressed','false'))}
+for(const event of ['play','pause'])audio.addEventListener(event,()=>sound.setAttribute('aria-pressed',String(!audio.paused)))
+sound.onclick=()=>{
+ muted=!audio.paused
+ if(muted) audio.pause()
+ else play()
+}
+function visit(){
+ if(scene.classList.contains('open')) return note.showModal()
+ scene.classList.add('open')
+ enter.textContent='Notu aç　♡'
+ if(!muted) play()
+}
+enter.onclick=find('#flowers').onclick=visit
+find('dialog button').onclick=()=>note.close()
+for(let j=0;j<32;j++){
+ const petal=document.createElement('i')
+ petal.style.cssText='left:'+Math.random()*106+'%;animation-duration:'+(7+Math.random()*10)+'s;animation-delay:-'+Math.random()*17+'s;scale:'+(.35+Math.random())+';opacity:'+(j%3?.7:.95)
+ scene.insertBefore(petal,j%3?find('header'):sound)
+}
+</script>
+</html>
